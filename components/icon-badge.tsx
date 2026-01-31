@@ -2,39 +2,15 @@ import { LucideIcon } from "lucide-react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const backgroundVariants = cva(
-  "rounded-full flex flex items-center justify-center",
-  {
-    variants: {
-      variant: {
-        default: "bg-sky-100",
-        success: "bg-emerald-100",
-      },
-      //   iconVariant: {
-      //     default: "text-sky-700",
-      //     success: "text-emerald-700",
-      //   },
-      size: {
-        default: "p-2",
-        sm: "p-1",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  }
-);
-
-const iconVariants = cva("", {
+const badgeVariants = cva("inline-flex items-center justify-center rounded-full", {
   variants: {
     variant: {
-      default: "text-sky-700",
-      success: "text-emerald-700",
+      default: "bg-sky-100 text-sky-700",
+      success: "bg-emerald-100 text-emerald-700",
     },
     size: {
-      default: "h-8 w-8",
-      sm: "h-4 w-4",
+      default: "h-9 w-9",
+      sm: "h-6 w-6",
     },
   },
   defaultVariants: {
@@ -43,17 +19,29 @@ const iconVariants = cva("", {
   },
 });
 
-type BackgroundVariantsProps = VariantProps<typeof backgroundVariants>;
-type iconVariantsProps = VariantProps<typeof iconVariants>;
+const iconVariants = cva("", {
+  variants: {
+    size: {
+      default: "h-5 w-5",
+      sm: "h-3.5 w-3.5",
+    },
+  },
+  defaultVariants: {
+    size: "default",
+  },
+});
 
-interface IconBadgeProps extends BackgroundVariantsProps, iconVariantsProps {
+type BadgeVariantProps = VariantProps<typeof badgeVariants>;
+type IconVariantProps = VariantProps<typeof iconVariants>;
+
+interface IconBadgeProps extends BadgeVariantProps, IconVariantProps {
   icon: LucideIcon;
 }
 
 export const IconBadge = ({ icon: Icon, variant, size }: IconBadgeProps) => {
   return (
-    <div className={cn(backgroundVariants({ variant, size }))}>
-      <Icon className={cn(iconVariants({ variant, size }))} />
-    </div>
+    <span className={cn(badgeVariants({ variant, size }))}>
+      <Icon className={cn(iconVariants({ size }))} />
+    </span>
   );
 };

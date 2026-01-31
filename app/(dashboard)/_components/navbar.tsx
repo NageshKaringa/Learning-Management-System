@@ -1,10 +1,11 @@
 import { MobileSidebar } from "./mobile-sidebar";
 import { NavbarRoutes } from "@/components/navbar-routes";
+
 export const Navbar = () => {
   return (
-    <div className="p-4 border-b h-full flex items-center bg-white shadow-sm">
+    <header className="h-full px-4 md:px-6 flex items-center overflow-visible">
       <MobileSidebar />
       <NavbarRoutes />
-    </div>
+    </header>
   );
 };

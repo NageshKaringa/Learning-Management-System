@@ -1,18 +1,25 @@
 import { Sidebar } from "./_components/sidebar";
 import { Navbar } from "./_components/navbar";
 
+const SIDEBAR_WIDTH = 260;
+
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="h-full">
-      <div className="h-[80px] md:pl-56 fixed inset-y-0 w-full z-50">
+    <div className="h-full bg-transparent">
+      <div className="fixed inset-x-0 top-0 z-50 h-14 md:pl-[280px]">
         <Navbar />
       </div>
-      <div className="hidden md:flex h-full w-56 flex-col fixed inset-y-0 z-50">
+
+      <div className="fixed inset-y-0 left-0 z-50 hidden h-full w-[280px] md:flex">
         <Sidebar />
       </div>
-      <main className="md:pl-56 pt-[80px] h-full">{children}</main>
+
+      <main className="h-full pt-14 md:pl-[280px]">
+        <div className="px-4 md:px-8">{children}</div>
+      </main>
     </div>
   );
 };
 
 export default DashboardLayout;
+

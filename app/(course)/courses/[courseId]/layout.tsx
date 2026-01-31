@@ -20,33 +20,32 @@ const CourseLayout = async ({
     include: {
       chapters: {
         where: { isPublished: true },
-        include: {
-          userProgress: {
-            where: { userId },
-          },
-        },
-        orderBy: {
-          position: "asc",
-        },
+        include: { userProgress: { where: { userId } } },
+        orderBy: { position: "asc" },
       },
     },
   });
 
-  if (!course) {
-    return redirect("/");
-  }
+  if (!course) return redirect("/");
 
   const progressCount = await getProgress(userId, params.courseId);
 
   return (
-    <div className="h-full">
-      <div className="h-[80px] md:pl-80  w-full fixed inset-y-0 z-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-sky-50">
+      {/* Top navbar */}
+      <div className="fixed inset-x-0 top-0 z-50 h-14 md:pl-[260px]">
         <CourseNavbar course={course} progressCount={progressCount} />
       </div>
-      <div className="hidden md:flex h-full w-80 flex-col fixed inset-y-0 z-50">
+
+      {/* Left sidebar */}
+      <div className="fixed inset-y-0 left-0 z-50 hidden w-[260px] flex-col md:flex">
         <CourseSidebar course={course} progressCount={progressCount} />
       </div>
-      <main className="md:pl-80 pt-[80px] h-full">{children}</main>
+
+      {/* Main */}
+      <main className="h-full pt-14 md:pl-[260px]">
+        <div className="px-4 md:px-8">{children}</div>
+      </main>
     </div>
   );
 };
